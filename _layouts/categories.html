@@ -10,7 +10,7 @@ layout: page
     {% assign cat_slug = category_name | slugify %}
     <a class="term-card" href="{{ '/categories/' | append: cat_slug | append: '/' | relative_url }}">
       <span class="term-card__name">{{ category_name }}</span>
-      <span class="term-card__count">{{ category_posts.size }} posts</span>
+      <span class="term-card__count">{% if category_posts.size == 1 %}1 post{% else %}{{ category_posts.size }} posts{% endif %}</span>
     </a>
   {% endfor %}
 </div>

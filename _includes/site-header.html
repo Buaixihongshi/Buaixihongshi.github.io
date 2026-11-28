@@ -2,10 +2,26 @@
   <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }}">
     AFK's Blog
   </a>
+  {% assign is_posts = false %}
+  {% if page.url == '/' or page.layout == 'home' or page.layout == 'post' %}
+    {% assign is_posts = true %}
+  {% endif %}
+  {% assign is_archive = false %}
+  {% if page.url == '/archives/' or page.layout == 'archives' %}
+    {% assign is_archive = true %}
+  {% endif %}
+  {% assign is_tags = false %}
+  {% if page.url contains '/tags/' or page.layout == 'tags' or page.layout == 'tag' %}
+    {% assign is_tags = true %}
+  {% endif %}
+  {% assign is_about = false %}
+  {% if page.url == '/about/' %}
+    {% assign is_about = true %}
+  {% endif %}
   <nav class="site-nav" aria-label="Primary navigation">
-    <a href="{{ '/' | relative_url }}">Posts</a>
-    <a href="{{ '/archives/' | relative_url }}">Archive</a>
-    <a href="{{ '/tags/' | relative_url }}">Tags</a>
-    <a href="{{ '/about/' | relative_url }}">About</a>
+    <a href="{{ '/' | relative_url }}"{% if is_posts %} class="is-current"{% endif %}{% if page.url == '/' or page.layout == 'home' %} aria-current="page"{% endif %}>Posts</a>
+    <a href="{{ '/archives/' | relative_url }}"{% if is_archive %} class="is-current" aria-current="page"{% endif %}>Archive</a>
+    <a href="{{ '/tags/' | relative_url }}"{% if is_tags %} class="is-current"{% endif %}{% if page.url == '/tags/' or page.layout == 'tags' %} aria-current="page"{% endif %}>Tags</a>
+    <a href="{{ '/about/' | relative_url }}"{% if is_about %} class="is-current" aria-current="page"{% endif %}>About</a>
   </nav>
 </header>

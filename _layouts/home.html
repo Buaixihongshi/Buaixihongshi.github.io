@@ -10,7 +10,7 @@ layout: default
   {% endif %}
 {% endfor %}
 
-<section class="home-intro" aria-label="About summary">
+<section class="home-intro hero-interactive" aria-label="About summary">
   <div class="home-intro__body prose">
     {% if about_page and about_page.home_intro %}
       {% for paragraph in about_page.home_intro %}
@@ -22,7 +22,19 @@ layout: default
       <p>{{ site.description }}</p>
     {% endif %}
   </div>
-  <a class="home-intro__more" href="{{ '/about/' | relative_url }}">完整 About →</a>
+  <div class="home-intro__actions">
+    <a class="home-intro__more" href="{{ '/about/' | relative_url }}">完整 About →</a>
+    <button
+      class="hero-mode-toggle"
+      type="button"
+      data-hero-toggle
+      aria-pressed="false"
+      title="切换头图 ASCII 透视彩蛋"
+    >
+      <span class="hero-mode-toggle__glyph" aria-hidden="true">λ</span>
+      <span class="hero-mode-toggle__label">透视</span>
+    </button>
+  </div>
 </section>
 
 <section class="latest-posts" aria-label="Latest posts">

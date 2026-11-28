@@ -10,7 +10,7 @@ layout: page
     {% assign tag_slug = tag_name | slugify %}
     <a class="term-card" href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}">
       <span class="term-card__name">{{ tag_name }}</span>
-      <span class="term-card__count">{{ tag_posts.size }} posts</span>
+      <span class="term-card__count" aria-label="{{ tag_posts.size }} 篇文章">{{ tag_posts.size }}</span>
     </a>
   {% endfor %}
 </div>

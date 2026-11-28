@@ -4,9 +4,23 @@
 {% if posts and posts.size > 0 %}
   <ul class="post-index" aria-label="{{ include.label | default: 'Posts' }}">
     {% for post in posts %}
+      {% assign words = post.content | strip_html | number_of_words: 'auto' %}
+      {% assign read_time = words | divided_by: 300 | at_least: 1 %}
+      {% assign meta_terms = post.tags | default: post.categories %}
+      {% if meta_terms.size == 0 and post.categories.size > 0 %}
+        {% assign meta_terms = post.categories %}
+      {% endif %}
       <li class="post-index__item">
         <a class="post-index__link" href="{{ post.url | relative_url }}">
-          <span class="post-index__title">{{ post.title }}</span>
+          <span class="post-index__main">
+            <span class="post-index__title">{{ post.title }}</span>
+            <span class="post-index__sub">
+              {% if meta_terms and meta_terms.size > 0 %}
+                <span class="post-index__tag">{{ meta_terms | slice: 0, 3 | join: ' · ' }}</span>
+              {% endif %}
+              <span>约 {{ read_time }} 分钟</span>
+            </span>
+          </span>
           <time class="post-index__date" datetime="{{ post.date | date_to_xmlschema }}">
             {{ post.date | date: '%Y.%m.%d' }}
           </time>
